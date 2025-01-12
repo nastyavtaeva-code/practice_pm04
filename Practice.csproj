@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Один проект на все задания. В каждом .cs-файле свой Main,
+    поэтому компилируется только тот файл, который указан в Task.
+    Запуск:  dotnet run -p:Task=3_recursion/3_3_sum_n.cs
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Task Condition="'$(Task)' == ''">2_sorting/2_1_shell.cs</Task>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(Task)" />
+  </ItemGroup>
+
+</Project>
