@@ -8,17 +8,16 @@ class Program
     static long Power(int b, int e)
     {
         if (e == 0) return 1;
-        return checked(b * Power(b, e - 1));   // checked - чтобы заметить переполнение
+        return checked(b * Power(b, e - 1));
     }
 
     // чтение целого числа с проверкой
-    static int ReadInt(string prompt, int min, int max)
+    static int ReadInt(string message, int min, int max)
     {
         while (true)
         {
-            Console.Write(prompt);
+            Console.Write(message);
             string s = Console.ReadLine();
-            if (s == null) { Console.WriteLine(); Console.WriteLine("Ввод закончился, программа завершена."); Environment.Exit(1); }
             if (int.TryParse(s, out int x) && x >= min && x <= max) return x;
             Console.WriteLine($"Нужно целое число от {min} до {max}.");
         }
