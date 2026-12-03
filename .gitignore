@@ -3,9 +3,6 @@ obj/
 .vs/
 .vscode/
 *.user
-__pycache__/
-*.pyc
-.pytest_cache/
 .DS_Store
 
 # файлы, которые создают программы раздела 4 и 5 при запуске
