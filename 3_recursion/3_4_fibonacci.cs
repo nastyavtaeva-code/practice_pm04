@@ -3,7 +3,7 @@ using System;
 // 3.4 Числа Фибоначчи для n членов ряда с помощью рекурсии.
 // fib(0) = 0, fib(1) = 1, fib(k) = fib(k-1) + fib(k-2).
 // Простая рекурсия считает одно и то же много раз, поэтому
-// ограничила n сорока членами, иначе программа долго думает.
+// ограничила n сорока членами, иначе программа долго считает.
 
 class Program
 {
@@ -14,13 +14,12 @@ class Program
     }
 
     // чтение целого числа с проверкой
-    static int ReadInt(string prompt, int min, int max)
+    static int ReadInt(string message, int min, int max)
     {
         while (true)
         {
-            Console.Write(prompt);
+            Console.Write(message);
             string s = Console.ReadLine();
-            if (s == null) { Console.WriteLine(); Console.WriteLine("Ввод закончился, программа завершена."); Environment.Exit(1); }
             if (int.TryParse(s, out int x) && x >= min && x <= max) return x;
             Console.WriteLine($"Нужно целое число от {min} до {max}.");
         }
