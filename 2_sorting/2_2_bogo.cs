@@ -86,8 +86,7 @@ class Program
         while (true)
         {
             Console.WriteLine("Введите от 2 до " + maxCount + " целых чисел через пробел:");
-            string line = Console.ReadLine();
-            if (line == null) { Console.WriteLine("Ввод закончился, программа завершена."); Environment.Exit(1); }
+            string line = Console.ReadLine() ?? "";
             List<int> list = new List<int>();
             bool ok = true;
             foreach (string part in line.Split(' ', StringSplitOptions.RemoveEmptyEntries))
@@ -110,8 +109,6 @@ class Program
 
         int[] user = ReadArray(9);
 
-        // прогрев: первый вызов метода в .NET включает JIT-компиляцию,
-        // поэтому каждую сортировку один раз запускаем вхолостую
         BogoSort(new[] { 2, 1 }); BogoSortImproved(new[] { 2, 1 }); ShellSort(new[] { 2, 1 });
 
         int[] a1 = (int[])user.Clone();
