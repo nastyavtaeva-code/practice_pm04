@@ -29,17 +29,13 @@ class Program
         WriteUser("student", "pm04");
     }
 
-    // читает строку; если ввод закончился (Ctrl+D), программа завершается
-    static string ReadText(string prompt)
+    static string ReadText(string message)
     {
-        Console.Write(prompt);
-        string s = Console.ReadLine();
-        if (s == null) { Console.WriteLine(); Console.WriteLine("Ввод закончился, программа завершена."); Environment.Exit(1); }
-        return s.Trim();
+        Console.Write(message);
+        return (Console.ReadLine() ?? "").Trim();
     }
 
-    // логин и пароль не могут быть пустыми и не должны содержать кавычки и двоеточие,
-    // иначе строку "логин" : "пароль" в файле нельзя будет однозначно разобрать
+    // логин и пароль не могут быть пустыми и не должны содержать кавычки и двоеточие
     static bool IsValid(string text)
     {
         return text.Length > 0 && text.IndexOf('"') < 0 && text.IndexOf(':') < 0;
@@ -69,7 +65,6 @@ class Program
         return null;
     }
 
-    // login == null - логин спрашиваем заново (старый уже занят)
     static void Register(string login)
     {
         string answer = ReadText("Зарегистрироваться в системе? (д/н): ").ToLower();
