@@ -14,9 +14,7 @@ class Program
         while (true)
         {
             Console.Write("Введите имя файла: ");
-            string name = Console.ReadLine();
-            if (name == null) { Console.WriteLine(); Console.WriteLine("Ввод закончился, программа завершена."); Environment.Exit(1); }
-            name = name.Trim();
+            string name = (Console.ReadLine() ?? "").Trim();
             if (name.Length > 0 && name.IndexOfAny(Path.GetInvalidFileNameChars()) < 0)
                 return name;
             Console.WriteLine("Имя пустое или содержит недопустимые символы.");
@@ -42,7 +40,7 @@ class Program
     {
         if (folder == "-" || folder == "")
             return CreateEmptyFile(name);
-        Directory.CreateDirectory(folder);       // если папки нет - создаём
+        Directory.CreateDirectory(folder);
         string path = Path.Combine(folder, name);
         File.Create(path).Close();
         return path;
@@ -53,7 +51,6 @@ class Program
         string name = AskFileName();
         string folder = AskFolder();
         string path = CreateFile(name, folder);
-        // путь показываю относительно папки проекта
         Console.WriteLine("Создан файл: " + Path.GetRelativePath(Directory.GetCurrentDirectory(), path));
         Console.WriteLine("Размер файла: " + new FileInfo(path).Length + " байт");
     }
