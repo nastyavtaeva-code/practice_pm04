@@ -1,22 +1,15 @@
 using System;
 using System.Diagnostics;
-using System.Runtime.CompilerServices;
 
 // Карта времени работы сортировок (к заданию 2.5).
 // Для каждого размера 5/10/50/100 генерирую одинаковые случайные массивы
 // (одинаковый seed), каждую сортировку запускаю на своей копии и беру
-// среднее время. Перед замерами делаю прогрев, чтобы JIT-компиляция
-// не попала в первое измерение.
+// среднее время. Перед замерами делаю холостой прогон для прогрева.
 // Болотную сортировку для 50 и 100 элементов запустить невозможно:
-// в среднем нужно 50! (~3*10^64) перемешиваний, поэтому для них
-// выводится только оценка.
-// Атрибут AggressiveOptimization: метод сразу компилируется в оптимизированный
-// код, иначе .NET сначала запускает "быструю" неоптимизированную версию
-// и часть замеров получается нечестной.
+// в среднем нужно 50! перемешиваний, поэтому для них выводится пометка.
 
 class Program
 {
-    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     static void ShellSort(int[] a)
     {
         int n = a.Length;
@@ -29,7 +22,6 @@ class Program
             }
     }
 
-    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     static void BubbleSort(int[] a)
     {
         int n = a.Length;
@@ -42,7 +34,6 @@ class Program
         }
     }
 
-    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     static void SelectionSort(int[] a)
     {
         int n = a.Length;
@@ -60,7 +51,6 @@ class Program
         MergeSort(a, tmp, 0, a.Length - 1);
     }
 
-    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     static void MergeSort(int[] a, int[] tmp, int left, int right)
     {
         if (left >= right) return;
@@ -76,7 +66,7 @@ class Program
 
     static Random rnd = new Random(7);
     static bool IsSorted(int[] a) { for (int i = 1; i < a.Length; i++) if (a[i - 1] > a[i]) return false; return true; }
-    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
+
     static void BogoSort(int[] a)
     {
         while (!IsSorted(a))
@@ -91,22 +81,19 @@ class Program
         return a;
     }
 
-    // среднее время одной сортировки в миллисекундах.
-    // Одна сортировка маленького массива идёт меньше микросекунды, это на грани
-    // точности Stopwatch. Поэтому сначала готовлю все копии массивов, а время
-    // засекаю сразу на всю пачку и делю на количество запусков.
+    // Среднее время одной сортировки в миллисекундах
     static double MeasureBatch(Action<int[]> sort, int n, int repeats)
     {
         int[][] arrays = new int[repeats][];
         for (int r = 0; r < repeats; r++) arrays[r] = MakeArray(n, r + 1);
-        GC.Collect();                       // чтобы сборка мусора не попала в замер
+        GC.Collect();
         var sw = Stopwatch.StartNew();
         for (int r = 0; r < repeats; r++) sort(arrays[r]);
         sw.Stop();
         return sw.Elapsed.TotalMilliseconds / repeats;
     }
 
-    // 5 серий, берём медиану - случайные выбросы не влияют на результат
+    // 5 серий, берём медиану
     static double Measure(Action<int[]> sort, int n, int repeats)
     {
         double[] t = new double[5];
@@ -120,7 +107,7 @@ class Program
         Action<int[]> shell = ShellSort, bubble = BubbleSort, selection = SelectionSort, bogo = BogoSort;
         Action<int[]> merge = a => MergeSort(a);
 
-        // прогрев
+        // холостой прогон перед замером
         foreach (var s in new[] { shell, bubble, merge, selection }) Measure(s, 100, 50);
         Measure(bogo, 5, 50);
 
